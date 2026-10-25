@@ -3,6 +3,16 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.10.25
+
+### A bar on every monitor, and the wallpaper always loads
+
+**What Changed.** On two monitors both polybars opened on the same screen, one on top of the other, so the second screen had no bar. Now each monitor gets its own bar showing its own tags. Separately, herbstluftwm could start with a plain grey background: a `~/.fehbg` left by Variety in another desktop points at a temporary image that Variety had already deleted. The default Kiro wallpaper is now used whenever restoring `.fehbg` fails, not only when the file is missing. Both were found by logging into every desktop on a dual-monitor test box and taking screenshots.
+
+**Technical Details.** `polybar/launch.sh` now loops over `polybar --list-monitors` instead of `herbstclient list_monitors`. Each bar gets the output name as `MONITOR` (`[bar/main]` gains `monitor = ${env:MONITOR:}`) and herbstluftwm's index for the same geometry as `HLWM_MONITOR`, which the tags module passes to `herbstclient-tags.sh` (`${env:HLWM_MONITOR:0}`). Before, the index went into `MONITOR` and the config never read it. In `autostart`, `{ [ -f ~/.fehbg ] && sh ~/.fehbg; } || feh --bg-fill bg/kiro.jpg`. Tested on the test box: two bars, Kiro wallpaper with a stale `.fehbg`.
+
+**Files Modified.** `etc/skel/.config/herbstluftwm/polybar/launch.sh`, `etc/skel/.config/herbstluftwm/polybar/config.ini`, `etc/skel/.config/herbstluftwm/autostart`, `CLAUDE.md`
+
 ## 2026.10.22
 
 ### Power menu key calls kiro-powermenu

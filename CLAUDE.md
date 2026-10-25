@@ -33,8 +33,11 @@ Research and decisions: `Kiro-HQ/Docs/study-of-hlwm.md`.
   sees `DESKTOP_SESSION=herbstluftwm`; the logout branch keys on that.
 - **AZERTY tag keys** — the number-row keysyms differ; the `be`-detect block binds
   the AZERTY set. QWERTY digits are the shipped default.
-- **polybar tags** default to monitor 0 (single-bar). Per-monitor tags would need
-  one module per monitor index.
+- **polybar, one bar per monitor** — `launch.sh` loops over `polybar --list-monitors`
+  and passes the output name as `MONITOR` (read by `monitor = ${env:MONITOR:}`) and
+  herbstluftwm's index for the same geometry as `HLWM_MONITOR` (the tags module).
+  Never pass the hlwm index as `MONITOR`: polybar wants a name, and every bar then
+  lands on one screen (seen on a dual-monitor test box, 2026-10-25).
 - Autostart is exempt from the bash template (`set -euo pipefail`) — it runs under
   the WM with no terminal and must fail tolerantly (per TEMPLATE_EXCLUSIONS.md).
 
