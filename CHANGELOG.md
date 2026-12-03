@@ -3,6 +3,26 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-hlwm-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `572bc54`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, herbstluftwm started on its upstream defaults, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro Herbstluftwm" (`usr/share/xsessions/kiro-herbstluftwm.desktop` → `usr/bin/kiro-hlwm-session`)
+  seeds `.config/herbstluftwm .config/polybar` with `kiro-seed-config`, exports `DESKTOP_SESSION=herbstluftwm` and runs `herbstluftwm`; the upstream
+  entry is hidden (`kiro-hlwm-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list.
+
+### Files Modified
+- `usr/bin/kiro-hlwm-session`
+- `usr/bin/kiro-hlwm-hide-upstream-session`
+- `usr/share/xsessions/kiro-herbstluftwm.desktop`
+- `usr/share/libalpm/hooks/kiro-hlwm-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.10.25
 
 ### A bar on every monitor, and the wallpaper always loads

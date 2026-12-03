@@ -1,5 +1,19 @@
 # CLAUDE.md
 
+**This is kiro-hlwm-nemesis, the testing twin of `~/KIRO/kiro-hlwm`** (cloned with full history from production `572bc54`,
+2026-12-03). Package `kiro-hlwm-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-hlwm-nemesis`, flow `flow-kiro-hlwm-nemesis`,
+nemesis_repo) provides/conflicts `kiro-hlwm`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-hlwm`). **Differs from production:** its own session entry "Kiro Herbstluftwm" (`usr/share/xsessions/kiro-herbstluftwm.desktop` → `usr/bin/kiro-hlwm-session`)
+  seeds `.config/herbstluftwm .config/polybar` with `kiro-seed-config`, exports `DESKTOP_SESSION=herbstluftwm` and runs `herbstluftwm`; the upstream
+  entry is hidden (`kiro-hlwm-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list. Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-hlwm-nemesis`.
+
 This file provides guidance to Claude Code when working with **kiro-hlwm**.
 
 ## What this project is

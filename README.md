@@ -1,5 +1,7 @@
 # kiro-hlwm
 
+> **Testing twin** of [kiro-hlwm](https://github.com/kirodubes/kiro-hlwm): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **herbstluftwm** edition of Kiro — a manual tiling X11 desktop, configured
 entirely at runtime through `herbstclient`, wired into the Kiro look and the
 ohmychadwm keybinding family.

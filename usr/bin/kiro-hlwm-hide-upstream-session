@@ -1,0 +1,21 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose:
+#   Hide the upstream "herbstluftwm" session so only "Kiro Herbstluftwm" is offered in the
+#   display manager: stamps NoDisplay=true onto /usr/share/xsessions/herbstluftwm.desktop
+#   when not already present.
+# Why:
+#   Both entries start the same herbstluftwm on ~/.config/herbstluftwm, but only Kiro's creates
+#   that config when it is missing. A pacman hook re-runs this after every
+#   herbstluftwm upgrade, which restores the file.
+#####################################################################
+
+desktop=/usr/share/xsessions/herbstluftwm.desktop
+[ -f "$desktop" ] || exit 0
+grep -q '^NoDisplay=true$' "$desktop" && exit 0
+printf 'NoDisplay=true\n' >> "$desktop"
