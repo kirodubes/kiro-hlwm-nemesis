@@ -10,6 +10,8 @@ newest first.
   log went to a shared `/tmp/polybar-hlwm.log`; the first user owned it, so for the next user the redirect
   failed ("Permission denied") and polybar never started: no bar at all. Found on picard (tester2, then erik).
 - The launcher no longer hangs waiting for another logged-in user's polybar to exit.
+- The bar has icons: speaker, memory chip, processor and calendar instead of the text `VOL`, `RAM`, `CPU` and an
+  empty gap before the date. The first version had plain spaces where the icons belong; text replaced them later.
 
 ### Technical Details
 - `polybar/launch.sh`: log to `${XDG_RUNTIME_DIR:-/tmp}/polybar-hlwm.log` (per user, `/run/user/<uid>`);
@@ -18,10 +20,15 @@ newest first.
 - Tested on picard with tester2's old `/tmp/polybar-hlwm.log` left in place: erik's session comes up with the
   bar (tags, volume, RAM, CPU, date, tray), log in `/run/user/1000`.
 - Production `kiro-hlwm` has the same bug; it gets this fix when the twins are promoted.
+- `polybar/config.ini` prefixes: U+F057E (md-volume_high), U+F035B (md-memory), U+F0EE0 (md-cpu_64_bit),
+  U+F00ED (md-calendar), Nerd Font v3 (not the old U+F500–FD46 range that broke leftwm), checked in
+  `JetBrainsMonoNerdFont-Regular.ttf`'s cmap; written with Python `chr()`. Font: `JetBrainsMono Nerd Font` (font-0),
+  already in the recipe's depends.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/polybar/launch.sh`
 - `CHANGELOG.md`
+- `etc/skel/.config/herbstluftwm/polybar/config.ini`
 
 ## 2026.12.03
 
