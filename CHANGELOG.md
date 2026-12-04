@@ -3,6 +3,26 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.04
+
+### What Changed
+- The bar now starts for every user, not only the first one to log into herbstluftwm after a boot. polybar's
+  log went to a shared `/tmp/polybar-hlwm.log`; the first user owned it, so for the next user the redirect
+  failed ("Permission denied") and polybar never started: no bar at all. Found on picard (tester2, then erik).
+- The launcher no longer hangs waiting for another logged-in user's polybar to exit.
+
+### Technical Details
+- `polybar/launch.sh`: log to `${XDG_RUNTIME_DIR:-/tmp}/polybar-hlwm.log` (per user, `/run/user/<uid>`);
+  `pgrep -u "$UID" -x polybar` in the wait loop (`killall -q polybar` can only kill our own bars, so an
+  unfiltered `pgrep` waited forever while someone else's bar ran).
+- Tested on picard with tester2's old `/tmp/polybar-hlwm.log` left in place: erik's session comes up with the
+  bar (tags, volume, RAM, CPU, date, tray), log in `/run/user/1000`.
+- Production `kiro-hlwm` has the same bug; it gets this fix when the twins are promoted.
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/polybar/launch.sh`
+- `CHANGELOG.md`
+
 ## 2026.12.03
 
 ### What Changed
