@@ -10,6 +10,7 @@ newest first.
   Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the polybar gets a grid icon at the left that
   opens the same menu (it had none). hlwm's own `rofi/launcher.rasi` stays in the package, unused.
 - **See-through terminal** (Erik): the five terminal keys start alacritty at 85% opacity, like bspwm. KiroTux ISOs have no Kiro alacritty config, so the terminal was opaque there.
+- **Terminal keys start plain `alacritty` again** (Erik): `-o window.opacity=0.85` overrode the user's own alacritty config, so an opacity chosen in alacritty-tweak-tool would be ignored. The see-through default now comes from `/etc/alacritty/alacritty.toml` in kiro-system-files, which alacritty reads only when the user has no config.
 
 ### Technical Details
 - leftwm's `launcher2.rasi` + `colors.rasi` in `rofi/leftwm/` (hlwm's own `rofi/colors.rasi` is a different file).

@@ -40,11 +40,11 @@ Mod=Mod4
 # use $HOME for paths passed to spawn. $HOME resolves per-user at login.
 # The app menu of the leftwm edition (Erik, 2026-12-05: one menu across the line), also behind the bar icon.
 ROFI="rofi -no-config -no-lazy-grab -show drun -modi drun -theme $HOME/.config/herbstluftwm/rofi/leftwm/launcher2.rasi"
-hc keybind $Mod-Return          spawn alacritty -o window.opacity=0.85  # terminal
-hc keybind $Mod-t               spawn alacritty -o window.opacity=0.85  # terminal
-hc keybind $Mod-KP_Enter        spawn alacritty -o window.opacity=0.85  # terminal (numpad)
-hc keybind Control-Mod1-Return  spawn alacritty -o window.opacity=0.85  # terminal
-hc keybind Control-Mod1-t       spawn alacritty -o window.opacity=0.85  # terminal
+hc keybind $Mod-Return          spawn alacritty                     # terminal
+hc keybind $Mod-t               spawn alacritty                     # terminal
+hc keybind $Mod-KP_Enter        spawn alacritty                     # terminal (numpad)
+hc keybind Control-Mod1-Return  spawn alacritty                     # terminal
+hc keybind Control-Mod1-t       spawn alacritty                     # terminal
 hc keybind $Mod-Shift-Return    spawn thunar                        # file manager
 hc keybind $Mod-space           spawn $ROFI                         # app launcher
 hc keybind $Mod-r               spawn $ROFI                         # app launcher
