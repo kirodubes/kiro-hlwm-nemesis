@@ -9,10 +9,12 @@ newest first.
 - **App menu: leftwm's** (Erik: one menu across the line). Super+D, Super+Space, Super+R, Super+Shift+D and
   Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the polybar gets a grid icon at the left that
   opens the same menu (it had none). hlwm's own `rofi/launcher.rasi` stays in the package, unused.
+- **See-through terminal** (Erik): the five terminal keys start alacritty at 85% opacity, like bspwm. KiroTux ISOs have no Kiro alacritty config, so the terminal was opaque there.
 
 ### Technical Details
 - leftwm's `launcher2.rasi` + `colors.rasi` in `rofi/leftwm/` (hlwm's own `rofi/colors.rasi` is a different file).
   `$ROFI` in `autostart` points there; polybar `module/menu` (custom/text, U+F00A from JetBrainsMono Nerd Font).
+- Terminal keys: `spawn alacritty -o window.opacity=0.85` (fastcompmgr does the blending). Tested on picard as newuser.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/polybar/config.ini`,
