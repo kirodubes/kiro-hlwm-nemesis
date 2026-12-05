@@ -13,6 +13,8 @@ newest first.
 - **Terminal keys start plain `alacritty` again** (Erik): `-o window.opacity=0.85` overrode the user's own alacritty config, so an opacity chosen in alacritty-tweak-tool would be ignored. The see-through default now comes from `/etc/alacritty/alacritty.toml` in kiro-system-files, which alacritty reads only when the user has no config.
 - **The mic-mute key works** (XF86AudioMicMute): the edition had volume, mute and media keys but no microphone key
   (desktop test: mic stayed unmuted).
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
 
 ### Technical Details
 - leftwm's `launcher2.rasi` + `colors.rasi` in `rofi/leftwm/` (hlwm's own `rofi/colors.rasi` is a different file).
@@ -20,11 +22,13 @@ newest first.
 - Terminal keys: `spawn alacritty -o window.opacity=0.85` (fastcompmgr does the blending). Tested on picard as newuser.
 - autostart: `hc keybind XF86AudioMicMute spawn pamixer --default-source -t` (the ohmychadwm command); keybindings.txt
   lists it. Tested on picard as newuser after `herbstclient reload`: muted, then unmuted.
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/polybar/config.ini`,
   `etc/skel/.config/herbstluftwm/rofi/leftwm/` (new)
 - `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/keybindings.txt`
+- `etc/skel/.config/herbstluftwm/rofi/colors.rasi`, `etc/skel/.config/herbstluftwm/rofi/leftwm/colors.rasi`
 
 ## 2026.12.04
 
