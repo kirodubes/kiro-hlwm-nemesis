@@ -82,6 +82,7 @@
   XF86AudioRaiseVolume    raise volume (pamixer)
   XF86AudioLowerVolume    lower volume (pamixer)
   XF86AudioMute           toggle mute (pamixer)
+  XF86AudioMicMute        toggle microphone mute (pamixer)
   XF86AudioPlay           play / pause (playerctl)
   XF86AudioNext           next track (playerctl)
   XF86AudioPrev           previous track (playerctl)

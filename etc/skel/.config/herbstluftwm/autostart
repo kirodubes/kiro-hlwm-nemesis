@@ -178,6 +178,7 @@ hc keybind Control-Shift-Print  spawn flameshot gui                             
 hc keybind XF86AudioRaiseVolume spawn pamixer -i 5
 hc keybind XF86AudioLowerVolume spawn pamixer -d 5
 hc keybind XF86AudioMute        spawn pamixer -t
+hc keybind XF86AudioMicMute     spawn pamixer --default-source -t
 hc keybind XF86AudioPlay        spawn playerctl play-pause
 hc keybind XF86AudioNext        spawn playerctl next
 hc keybind XF86AudioPrev        spawn playerctl previous
