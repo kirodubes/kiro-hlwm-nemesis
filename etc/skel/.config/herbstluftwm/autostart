@@ -38,7 +38,8 @@ Mod=Mod4
 # ── Applications & launchers ──────────────────────────────────────────────────
 # NOTE: herbstclient `spawn` execs directly (no shell), so ~ is NOT expanded —
 # use $HOME for paths passed to spawn. $HOME resolves per-user at login.
-ROFI="rofi -no-config -no-lazy-grab -show drun -modi drun -theme $HOME/.config/herbstluftwm/rofi/launcher.rasi"
+# The app menu of the leftwm edition (Erik, 2026-12-05: one menu across the line), also behind the bar icon.
+ROFI="rofi -no-config -no-lazy-grab -show drun -modi drun -theme $HOME/.config/herbstluftwm/rofi/leftwm/launcher2.rasi"
 hc keybind $Mod-Return          spawn alacritty                     # terminal
 hc keybind $Mod-t               spawn alacritty                     # terminal
 hc keybind $Mod-KP_Enter        spawn alacritty                     # terminal (numpad)

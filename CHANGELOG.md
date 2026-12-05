@@ -3,6 +3,21 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.05
+
+### What Changed
+- **App menu: leftwm's** (Erik: one menu across the line). Super+D, Super+Space, Super+R, Super+Shift+D and
+  Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the polybar gets a grid icon at the left that
+  opens the same menu (it had none). hlwm's own `rofi/launcher.rasi` stays in the package, unused.
+
+### Technical Details
+- leftwm's `launcher2.rasi` + `colors.rasi` in `rofi/leftwm/` (hlwm's own `rofi/colors.rasi` is a different file).
+  `$ROFI` in `autostart` points there; polybar `module/menu` (custom/text, U+F00A from JetBrainsMono Nerd Font).
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`, `etc/skel/.config/herbstluftwm/polybar/config.ini`,
+  `etc/skel/.config/herbstluftwm/rofi/leftwm/` (new)
+
 ## 2026.12.04
 
 ### What Changed
