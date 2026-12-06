@@ -183,8 +183,8 @@ hc keybind XF86AudioPlay        spawn playerctl play-pause
 hc keybind XF86AudioNext        spawn playerctl next
 hc keybind XF86AudioPrev        spawn playerctl previous
 hc keybind XF86AudioStop        spawn playerctl stop
-hc keybind XF86MonBrightnessUp   spawn brightnessctl set 5%+
-hc keybind XF86MonBrightnessDown spawn brightnessctl set 5%-
+hc keybind XF86MonBrightnessUp   spawn brightnessctl -c backlight set 5%+
+hc keybind XF86MonBrightnessDown spawn brightnessctl -c backlight set 5%-
 
 # ── Mouse ─────────────────────────────────────────────────────────────────────
 hc mousebind $Mod-Button1 move
