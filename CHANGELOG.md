@@ -6,12 +6,15 @@ newest first.
 ## 2026.12.06
 
 ### What Changed
+- **Variety keys** (Erik: Variety has to work on every desktop). herbstluftwm bound no Variety key at all: Alt+N/Right next, Alt+P/Left previous, Alt+F favorite, Alt+T trash, Alt+Up toggle pause, Alt+Down resume, the ohmychadwm set. keybindings.txt gets §6b. Found by the desktop test (its wallpaper check skipped herbstluftwm).
 - **Brightness keys only change the screen.** `brightnessctl` now runs with `-c backlight`. Without it, it takes the first device it finds, and on a PC without a screen backlight that is a keyboard LED (picard: the caps-lock light). Found by the new `bright:` check of the desktop test (2026-12-06, picard, en_US).
 
 ### Technical Details
+- `hc keybind Mod1-…  spawn variety …` in autostart. A cold `variety -n` starts Variety itself; `set_wallpaper_kiro` sets the picture with feh (herbstluftwm is in its simple-WM list).
 - `hc keybind XF86MonBrightness*` lines in autostart.
 
 ### Files Modified
+- `etc/skel/.config/herbstluftwm/keybindings.txt`
 - `etc/skel/.config/herbstluftwm/autostart`
 
 ## 2026.12.05

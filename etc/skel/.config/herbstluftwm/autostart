@@ -167,6 +167,17 @@ hc keybind $Mod-b               spawn polybar-msg cmd toggle       # toggle stat
 hc keybind $Mod-g               spawn $HOME/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh  # toggle compositor
 hc keybind Control-Mod1-Shift-Delete  quit                         # quit herbstluftwm
 
+# ── Wallpaper (Variety) ───────────────────────────────────────────────────────
+# a cold `variety -n` starts Variety itself; set_wallpaper_kiro sets it with feh
+hc keybind Mod1-n              spawn variety -n                    # next wallpaper
+hc keybind Mod1-p              spawn variety -p                    # previous wallpaper
+hc keybind Mod1-f              spawn variety -f                    # favorite wallpaper
+hc keybind Mod1-t              spawn variety -t                    # trash wallpaper
+hc keybind Mod1-Right          spawn variety -n                    # next wallpaper
+hc keybind Mod1-Left           spawn variety -p                    # previous wallpaper
+hc keybind Mod1-Up             spawn variety --toggle-pause        # toggle pause
+hc keybind Mod1-Down           spawn variety --resume              # resume
+
 # ── Screenshots ───────────────────────────────────────────────────────────────
 hc keybind $Mod-u               spawn sh -c 'maim -s | xclip -selection clipboard -t image/png'   # region → clipboard
 hc keybind $Mod-Control-u       spawn sh -c 'maim | xclip -selection clipboard -t image/png'      # full → clipboard

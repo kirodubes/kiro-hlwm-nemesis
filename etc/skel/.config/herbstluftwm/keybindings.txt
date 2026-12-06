@@ -90,6 +90,16 @@
   XF86MonBrightnessUp     increase screen brightness
   XF86MonBrightnessDown   decrease screen brightness
 
+── 6b. Wallpaper (Variety) ────────────────────────────────────────────────────
+  alt + n                 variety: next wallpaper
+  alt + p                 variety: previous wallpaper
+  alt + f                 variety: favorite wallpaper
+  alt + t                 variety: trash wallpaper
+  alt + Right             variety: next wallpaper
+  alt + Left              variety: previous wallpaper
+  alt + Up                variety: toggle pause
+  alt + Down              variety: resume
+
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   super + u               region screenshot to clipboard (maim)
   super + ctrl + u        fullscreen screenshot to clipboard (maim)
