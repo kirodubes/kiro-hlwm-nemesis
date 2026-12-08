@@ -253,6 +253,9 @@ command -v xdg-user-dirs-update >/dev/null 2>&1 && xdg-user-dirs-update
 # Uncomment the xrandr line below if you are running inside VirtualBox.
 #run xrandr --output Virtual-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal
 [ -f "$HOME/.screenlayout/$(whoami).sh" ] && sh "$HOME/.screenlayout/$(whoami).sh"
+# herbstluftwm starts with one monitor covering the whole X screen: without this, windows span every screen
+hc set auto_detect_monitors true
+hc detect_monitors
 
 # ── System tray applets ───────────────────────────────────────────────────────
 run nm-applet                                        # NetworkManager wifi/eth tray

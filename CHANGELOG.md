@@ -3,6 +3,24 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.08
+
+### What Changed
+- **One herbstluftwm monitor per screen.** On a three-screen PC (riker, three screens on the RTX 2060) herbstluftwm
+  had one monitor of 5760x1080, so a terminal tiled across all three screens and every polybar showed the tags of
+  that one monitor. The autostart now detects the screens: one monitor per screen, each with its own tag. It
+  re-detects when a screen is plugged in or removed. One-screen PCs see no change.
+
+### Technical Details
+- `hc set auto_detect_monitors true` + `hc detect_monitors` in autostart, right after the saved screen layout
+  (`~/.screenlayout/<user>.sh`) and before polybar's `launch.sh`. herbstluftwm never detects monitors by itself, and
+  `launch.sh` maps each bar to the herbstluftwm monitor with the same geometry, so it needs them in place first.
+- Checked live on riker before the change: `herbstclient detect_monitors` turned `0: 5760x1080+0+0` into three
+  1920x1080 monitors with tags 1, 2, 3.
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`
+
 ## 2026.12.06
 
 ### What Changed
