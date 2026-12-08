@@ -52,6 +52,9 @@ Research and decisions: `Kiro-HQ/Docs/study-of-hlwm.md`.
   herbstluftwm's index for the same geometry as `HLWM_MONITOR` (the tags module).
   Never pass the hlwm index as `MONITOR`: polybar wants a name, and every bar then
   lands on one screen (seen on a dual-monitor test box, 2026-10-25).
+  `herbstclient-tags.sh` reads `HLWM_MONITOR` from its environment: polybar drops a
+  `${env:…}` reference inside a longer `exec` value. herbstluftwm only gets one monitor
+  per screen through `hc detect_monitors` in autostart (riker, 2026-12-08).
 - Autostart is exempt from the bash template (`set -euo pipefail`) — it runs under
   the WM with no terminal and must fail tolerantly (per TEMPLATE_EXCLUSIONS.md).
 
