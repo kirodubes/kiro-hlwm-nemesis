@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Herbstluftwm
+Comment=Kiro Herbstluftwm edition (herbstluftwm with Kiro's config, created at login when missing)
+Exec=kiro-hlwm-session
+Type=Application
+DesktopNames=herbstluftwm

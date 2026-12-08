@@ -1,0 +1,12 @@
+# Re-hide the upstream herbstluftwm session after an install/upgrade restores /usr/share/xsessions/herbstluftwm.desktop.
+# Keeps "Kiro Herbstluftwm" the only selectable herbstluftwm entry. See /usr/bin/kiro-hlwm-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/xsessions/herbstluftwm.desktop
+
+[Action]
+Description = Hiding upstream herbstluftwm session (Kiro Herbstluftwm is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-hlwm-hide-upstream-session

@@ -4,9 +4,9 @@
 # line once, then re-prints it on every herbstluftwm tag event (--idle stream).
 # Click a tag to switch to it.
 #
-# Usage: herbstclient-tags.sh [monitor-index]   (default 0)
+# Usage: herbstclient-tags.sh [monitor-index]   (default: $HLWM_MONITOR from launch.sh, else 0)
 
-mon=${1:-0}
+mon=${1:-${HLWM_MONITOR:-0}}
 
 # Nord-ish palette (matches the frame theme in ../autostart).
 c_focus="#88c0d0"   # focused tag on this monitor

@@ -3,6 +3,33 @@
 All notable changes to **kiro-hlwm** are documented here. Dates are `YYYY.MM.DD`,
 newest first.
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Herbstluftwm" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- **Several screens:** one herbstluftwm monitor per screen (a window no longer spans all screens), and each screen's bar shows that screen's tags.
+- Bar: icons for volume, memory, CPU and date; starts for every user.
+- App menu (Super+D and a bar icon), mic-mute key, Variety keys Alt+N/P/F/T, brightness keys limited to the backlight.
+
+### Technical Details
+- Promoted from the testing twin kiro-hlwm-nemesis (d83d725): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `usr/` copy step and the hide step in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/herbstluftwm/autostart`
+- `etc/skel/.config/herbstluftwm/keybindings.txt`
+- `etc/skel/.config/herbstluftwm/polybar/config.ini`
+- `etc/skel/.config/herbstluftwm/polybar/launch.sh`
+- `etc/skel/.config/herbstluftwm/polybar/scripts/herbstclient-tags.sh`
+- `etc/skel/.config/herbstluftwm/rofi/colors.rasi`
+- `etc/skel/.config/herbstluftwm/rofi/leftwm/colors.rasi`
+- `etc/skel/.config/herbstluftwm/rofi/leftwm/launcher2.rasi`
+- `usr/bin/kiro-hlwm-hide-upstream-session`
+- `usr/bin/kiro-hlwm-session`
+- `usr/share/libalpm/hooks/kiro-hlwm-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-herbstluftwm.desktop`
+
 ## 2026.10.25
 
 ### A bar on every monitor, and the wallpaper always loads

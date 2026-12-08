@@ -38,7 +38,8 @@ Mod=Mod4
 # ── Applications & launchers ──────────────────────────────────────────────────
 # NOTE: herbstclient `spawn` execs directly (no shell), so ~ is NOT expanded —
 # use $HOME for paths passed to spawn. $HOME resolves per-user at login.
-ROFI="rofi -no-config -no-lazy-grab -show drun -modi drun -theme $HOME/.config/herbstluftwm/rofi/launcher.rasi"
+# The app menu of the leftwm edition (Erik, 2026-12-05: one menu across the line), also behind the bar icon.
+ROFI="rofi -no-config -no-lazy-grab -show drun -modi drun -theme $HOME/.config/herbstluftwm/rofi/leftwm/launcher2.rasi"
 hc keybind $Mod-Return          spawn alacritty                     # terminal
 hc keybind $Mod-t               spawn alacritty                     # terminal
 hc keybind $Mod-KP_Enter        spawn alacritty                     # terminal (numpad)
@@ -166,6 +167,17 @@ hc keybind $Mod-b               spawn polybar-msg cmd toggle       # toggle stat
 hc keybind $Mod-g               spawn $HOME/.config/herbstluftwm/scripts/fastcompmgr-toggle.sh  # toggle compositor
 hc keybind Control-Mod1-Shift-Delete  quit                         # quit herbstluftwm
 
+# ── Wallpaper (Variety) ───────────────────────────────────────────────────────
+# a cold `variety -n` starts Variety itself; set_wallpaper_kiro sets it with feh
+hc keybind Mod1-n              spawn variety -n                    # next wallpaper
+hc keybind Mod1-p              spawn variety -p                    # previous wallpaper
+hc keybind Mod1-f              spawn variety -f                    # favorite wallpaper
+hc keybind Mod1-t              spawn variety -t                    # trash wallpaper
+hc keybind Mod1-Right          spawn variety -n                    # next wallpaper
+hc keybind Mod1-Left           spawn variety -p                    # previous wallpaper
+hc keybind Mod1-Up             spawn variety --toggle-pause        # toggle pause
+hc keybind Mod1-Down           spawn variety --resume              # resume
+
 # ── Screenshots ───────────────────────────────────────────────────────────────
 hc keybind $Mod-u               spawn sh -c 'maim -s | xclip -selection clipboard -t image/png'   # region → clipboard
 hc keybind $Mod-Control-u       spawn sh -c 'maim | xclip -selection clipboard -t image/png'      # full → clipboard
@@ -177,12 +189,13 @@ hc keybind Control-Shift-Print  spawn flameshot gui                             
 hc keybind XF86AudioRaiseVolume spawn pamixer -i 5
 hc keybind XF86AudioLowerVolume spawn pamixer -d 5
 hc keybind XF86AudioMute        spawn pamixer -t
+hc keybind XF86AudioMicMute     spawn pamixer --default-source -t
 hc keybind XF86AudioPlay        spawn playerctl play-pause
 hc keybind XF86AudioNext        spawn playerctl next
 hc keybind XF86AudioPrev        spawn playerctl previous
 hc keybind XF86AudioStop        spawn playerctl stop
-hc keybind XF86MonBrightnessUp   spawn brightnessctl set 5%+
-hc keybind XF86MonBrightnessDown spawn brightnessctl set 5%-
+hc keybind XF86MonBrightnessUp   spawn brightnessctl -c backlight set 5%+
+hc keybind XF86MonBrightnessDown spawn brightnessctl -c backlight set 5%-
 
 # ── Mouse ─────────────────────────────────────────────────────────────────────
 hc mousebind $Mod-Button1 move
@@ -240,6 +253,9 @@ command -v xdg-user-dirs-update >/dev/null 2>&1 && xdg-user-dirs-update
 # Uncomment the xrandr line below if you are running inside VirtualBox.
 #run xrandr --output Virtual-1 --primary --mode 1920x1080 --pos 0x0 --rotate normal
 [ -f "$HOME/.screenlayout/$(whoami).sh" ] && sh "$HOME/.screenlayout/$(whoami).sh"
+# herbstluftwm starts with one monitor covering the whole X screen: without this, windows span every screen
+hc set auto_detect_monitors true
+hc detect_monitors
 
 # ── System tray applets ───────────────────────────────────────────────────────
 run nm-applet                                        # NetworkManager wifi/eth tray
