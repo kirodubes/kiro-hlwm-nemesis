@@ -10,8 +10,13 @@ newest first.
   had one monitor of 5760x1080, so a terminal tiled across all three screens and every polybar showed the tags of
   that one monitor. The autostart now detects the screens: one monitor per screen, each with its own tag. It
   re-detects when a screen is plugged in or removed. One-screen PCs see no change.
+- **Each bar shows the tags of its own screen.** All bars showed the first screen's tags: polybar drops a
+  `${env:HLWM_MONITOR:0}` reference inside a longer `exec` value, so the tags script always got monitor 0.
 
 ### Technical Details
+- `herbstclient-tags.sh` takes the monitor from `$HLWM_MONITOR` (set per bar by `launch.sh`) when it gets no
+  argument; the module's `exec` no longer passes one. Checked on riker: the bars of the three screens light tags
+  2, 1 and 3, the monitors herbstluftwm shows there.
 - `hc set auto_detect_monitors true` + `hc detect_monitors` in autostart, right after the saved screen layout
   (`~/.screenlayout/<user>.sh`) and before polybar's `launch.sh`. herbstluftwm never detects monitors by itself, and
   `launch.sh` maps each bar to the herbstluftwm monitor with the same geometry, so it needs them in place first.
@@ -20,6 +25,8 @@ newest first.
 
 ### Files Modified
 - `etc/skel/.config/herbstluftwm/autostart`
+- `etc/skel/.config/herbstluftwm/polybar/config.ini`
+- `etc/skel/.config/herbstluftwm/polybar/scripts/herbstclient-tags.sh`
 
 ## 2026.12.06
 
